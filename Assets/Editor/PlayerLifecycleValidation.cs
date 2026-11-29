@@ -84,6 +84,27 @@ namespace Hellgate.Editor
                 InputSystem.Update();
                 if (move.ReadValue<Vector2>() != Vector2.zero || jump.IsPressed()) throw new Exception("Input release did not reset actions");
                 InputSystem.RemoveDevice(keyboard);
+                var weapon = players[0].GetComponentInChildren<HitscanWeapon>();
+                if (weapon != null)
+                {
+                    var targets = UnityEngine.Object.FindObjectsByType<PracticeTarget>();
+                    var target = Array.Find(targets, item => item.transform.position.z == 9);
+                    if (target == null) throw new Exception("Weapon practice target missing");
+                    Camera.main.transform.LookAt(target.transform.position + Vector3.up * 1.65f);
+                    Physics.SyncTransforms();
+                    if (!weapon.TryFire(Time.time) || target.Health != 50) throw new Exception("Runtime shot failed");
+                    var weaponData = new SerializedObject(weapon);
+                    var flash = (GameObject)weaponData.FindProperty("muzzleFlash").objectReferenceValue;
+                    var tracer = (LineRenderer)weaponData.FindProperty("tracer").objectReferenceValue;
+                    if (!flash.activeSelf || !tracer.enabled) throw new Exception("Runtime shot effects failed");
+                    var attack = owned.FindAction("Player/Attack", true);
+                    var mouse = InputSystem.AddDevice<Mouse>();
+                    InputSystem.QueueStateEvent(mouse, new MouseState().WithButton(MouseButton.Left));
+                    InputSystem.Update();
+                    if (!attack.IsPressed()) throw new Exception("Attack mouse binding did not resolve");
+                    InputSystem.RemoveDevice(mouse);
+                    Debug.Log("HELLGATE Weapon runtime PASS: Attack binding, damage, flash and tracer.");
+                }
                 Debug.Log("HELLGATE Play cycle verified: " + (SessionState.GetInt(Cycles, 0) + 1));
                 EditorApplication.ExitPlaymode();
             }

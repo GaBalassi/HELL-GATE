@@ -22,7 +22,7 @@ namespace Hellgate.Editor
         static void RunChecks()
         {
             GrayboxValidation.ValidateCurrentScene();
-            var player = UnityEngine.Object.FindFirstObjectByType<FirstPersonPlayer>();
+            var player = UnityEngine.Object.FindAnyObjectByType<FirstPersonPlayer>();
             Require(player != null, "Player component missing");
             var controller = player.GetComponent<CharacterController>();
             var motor = player.GetComponent<PlayerMotor>();
