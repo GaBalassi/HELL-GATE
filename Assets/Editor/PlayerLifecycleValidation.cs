@@ -72,7 +72,10 @@ namespace Hellgate.Editor
                 if (owned == null || EditorUtility.IsPersistent(owned)) throw new Exception("Input asset must be a runtime copy");
                 var move = owned.FindAction("Player/Move", true);
                 var jump = owned.FindAction("Player/Jump", true);
-                InputSystem.settings = UnityEngine.Object.Instantiate(InputSystem.settings);
+                var previousSettings = InputSystem.settings;
+                var previousFlags = previousSettings.hideFlags;
+                previousSettings.hideFlags = HideFlags.DontUnloadUnusedAsset;
+                InputSystem.settings = UnityEngine.Object.Instantiate(previousSettings);
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
                 InputSystem.settings.updateMode = InputSettings.UpdateMode.ProcessEventsManually;
@@ -105,6 +108,8 @@ namespace Hellgate.Editor
                     InputSystem.RemoveDevice(mouse);
                     Debug.Log("HELLGATE Weapon runtime PASS: Attack binding, damage, flash and tracer.");
                 }
+                InputSystem.settings = previousSettings;
+                previousSettings.hideFlags = previousFlags;
                 Debug.Log("HELLGATE Play cycle verified: " + (SessionState.GetInt(Cycles, 0) + 1));
                 EditorApplication.ExitPlaymode();
             }

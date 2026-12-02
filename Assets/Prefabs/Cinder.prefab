@@ -974,8 +974,11 @@ MonoBehaviour:
   tracer: {fileID: 3224619915566003107}
   impact: {fileID: 5022642137673631780}
   audioSource: {fileID: 4353358419785476575}
-  shotSound: {fileID: 8300000, guid: 1bf57b44d7ac3644380882747bcec5da, type: 3}
+  shotSound: {fileID: 8300000, guid: 6dd30ca416cc7b54abbca0f361b0b0b1, type: 3}
   hitSound: {fileID: 8300000, guid: ba5bc56e565538e40b89282ce8200709, type: 3}
+  surfaceSound: {fileID: 8300000, guid: 720d7699dc8e9f84e8d8153c099ce496, type: 3}
+  killSound: {fileID: 8300000, guid: e243d26b113ef41438e243ffa548627d, type: 3}
+  muzzleLight: {fileID: 3708938766624679177}
   shotInterval: 0.16
   damage: 25
   range: 80
@@ -3870,6 +3873,7 @@ GameObject:
   - component: {fileID: 8397698545056814110}
   - component: {fileID: 2192864583783801733}
   - component: {fileID: 6642706614904033287}
+  - component: {fileID: 3708938766624679177}
   m_Layer: 7
   m_Name: Muzzle Flash
   m_TagString: Untagged
@@ -3949,6 +3953,71 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!108 &3708938766624679177
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8359768698584575349}
+  m_Enabled: 0
+  serializedVersion: 13
+  m_Type: 2
+  m_Color: {r: 1, g: 0.45, b: 0.1, a: 1}
+  m_Intensity: 2
+  m_Range: 2.5
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShapeRadius: 0.025
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
 --- !u!1 &8477667913008694615
 GameObject:
   m_ObjectHideFlags: 0

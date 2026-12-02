@@ -20,6 +20,31 @@ namespace Hellgate
         Quaternion spawnRotation;
         float pitch;
         bool focused = true;
+        float shotKick;
+        bool reducedMotion;
+        Camera worldCamera;
+        Vector3 viewRest;
+        float baseFov;
+        float landingDip;
+        public bool ReducedMotion => reducedMotion;
+
+        public void SetReducedMotion(bool value)
+        {
+            reducedMotion = value;
+            shotKick = 0;
+            landingDip = 0;
+            if (worldCamera != null)
+            {
+                worldCamera.fieldOfView = baseFov;
+                view.localPosition = viewRest;
+                view.localRotation = Quaternion.Euler(pitch, 0, 0);
+            }
+        }
+
+        public void AddShotKick()
+        {
+            if (!reducedMotion && enabled) shotKick = Mathf.Min(1.5f, shotKick + 0.55f);
+        }
 
         void Awake()
         {
@@ -35,6 +60,9 @@ namespace Hellgate
             }
             // Own the enabled actions; do not change the shared project input asset.
             ownedActions = Instantiate(inputActions);
+            worldCamera = view.GetComponent<Camera>();
+            viewRest = view.localPosition;
+            baseFov = worldCamera.fieldOfView;
             ownedActions.bindingMask = InputBinding.MaskByGroup("Keyboard&Mouse");
             var map = ownedActions.FindActionMap("Player", true);
             move = map.FindAction("Move", true);
@@ -50,12 +78,18 @@ namespace Hellgate
             move.Enable(); look.Enable(); jump.Enable(); sprint.Enable(); attack.Enable();
             attackArmed = false;
             motor.ResetMotion();
+            shotKick = 0;
             SetCursorCaptured(true);
         }
 
         void OnDisable()
         {
             if (ownedActions != null) ownedActions.Disable();
+            if (worldCamera != null)
+            {
+                worldCamera.fieldOfView = baseFov;
+                view.localPosition = viewRest;
+            }
             SetCursorCaptured(false);
         }
 
@@ -73,6 +107,10 @@ namespace Hellgate
         void Update()
         {
             if (!focused || Time.timeScale == 0) return;
+            if (Keyboard.current != null && Keyboard.current.f6Key.wasPressedThisFrame)
+            {
+                SetReducedMotion(!reducedMotion);
+            }
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 attackArmed = false;
@@ -93,13 +131,27 @@ namespace Hellgate
                 // Mouse delta is already accumulated per frame; do not multiply by deltaTime.
                 transform.Rotate(0, delta.x, 0);
                 pitch = Mathf.Clamp(pitch - delta.y, -pitchLimit, pitchLimit);
-                view.localRotation = Quaternion.Euler(pitch, 0, 0);
+                view.localRotation = Quaternion.Euler(pitch - shotKick, 0, 0);
                 motor.Move(move.ReadValue<Vector2>(), sprint.IsPressed(), jump.WasPressedThisFrame(), Time.deltaTime);
                 // A click used to recapture the cursor must be released before firing.
                 if (!attack.IsPressed()) attackArmed = true;
                 if (attackArmed && attack.IsPressed() && weapon != null) weapon.TryFire(Time.time);
             }
             if (transform.position.y < -15) Respawn();
+        }
+
+        void LateUpdate()
+        {
+            // Bounded, returning impulse: never accumulate permanent aim drift.
+            shotKick *= Mathf.Exp(-14 * Time.deltaTime);
+            view.localRotation = Quaternion.Euler(pitch - shotKick, 0, 0);
+            float blend = 1 - Mathf.Exp(-10 * Time.deltaTime);
+            float desiredFov = baseFov + (reducedMotion ? 0 : Mathf.Clamp01((motor.Speed - 7) / 3) * 3);
+            worldCamera.fieldOfView = Mathf.Lerp(worldCamera.fieldOfView, desiredFov, blend);
+            float landingSpeed = motor.ConsumeLandingSpeed();
+            if (landingSpeed > 7 && !reducedMotion) landingDip = Mathf.Min(0.035f, landingSpeed * 0.002f);
+            landingDip *= Mathf.Exp(-16 * Time.deltaTime);
+            view.localPosition = viewRest + Vector3.down * (reducedMotion ? 0 : landingDip);
         }
 
         void Respawn()
@@ -110,6 +162,8 @@ namespace Hellgate
             pitch = 0;
             view.localRotation = Quaternion.identity;
             motor.ResetMotion();
+            shotKick = 0;
+            landingDip = 0;
         }
 
         static void SetCursorCaptured(bool captured)

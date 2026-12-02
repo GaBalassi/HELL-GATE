@@ -215,8 +215,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.PlayerMotor
   moveSpeed: 7
   sprintSpeed: 10
-  groundAcceleration: 45
-  airAcceleration: 12
+  groundAcceleration: 65
+  groundDeceleration: 80
+  turnAcceleration: 95
+  airAcceleration: 8
   jumpHeight: 1.2
   gravity: 25
 --- !u!114 &7833739715673622472

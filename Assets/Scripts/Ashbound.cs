@@ -28,6 +28,9 @@ namespace Hellgate
         float health, transitionAt, lastSeenAt, nextPathAt, flashUntil, diedAt;
         Vector3 lastKnownPosition;
         bool initialized;
+        float flinch;
+        Renderer[] armor;
+        Vector3 modelRest;
         public Behaviour State { get; private set; }
         public bool IsDead => State == Behaviour.Dead;
         public float Health => health;
@@ -44,6 +47,8 @@ namespace Hellgate
             health = maxHealth;
             State = Behaviour.Idle;
             initialized = true;
+            modelRest = model.localPosition;
+            armor = model.GetComponentsInChildren<Renderer>();
         }
 
         void Update() => Tick(Time.time);
@@ -115,6 +120,7 @@ namespace Hellgate
             if (!initialized || IsDead || amount <= 0) return;
             health = Mathf.Max(0, health - amount);
             flashUntil = Time.time + 0.12f;
+            flinch = 1;
             if (health <= 0)
             {
                 State = Behaviour.Dead;
@@ -138,6 +144,20 @@ namespace Hellgate
         void LateUpdate()
         {
             if (!initialized) return;
+            flinch *= Mathf.Exp(-18 * Time.deltaTime);
+            model.localPosition = modelRest + Vector3.back * (flinch * 0.09f);
+            model.localRotation = Quaternion.Euler(-flinch * 9, 0, IsDead ? Mathf.Clamp01((Time.time - diedAt) / 0.45f) * 16 : 0);
+            foreach (var part in armor)
+            {
+                if (part == core) continue;
+                if (Time.time < flashUntil)
+                {
+                    properties.Clear();
+                    properties.SetColor("_BaseColor", new Color(1, 0.65f, 0.35f));
+                    part.SetPropertyBlock(properties);
+                }
+                else part.SetPropertyBlock(null);
+            }
             if (IsDead)
             {
                 float progress = Mathf.Clamp01((Time.time - diedAt) / 0.45f);
@@ -149,6 +169,7 @@ namespace Hellgate
             rightArm.localRotation = Quaternion.Euler(pose - swing, 0, 0);
             Color color = Time.time < flashUntil ? Color.white : State == Behaviour.Windup
                 ? new Color(1, 0.8f, 0.15f) : IsDead ? Color.black : new Color(1, 0.1f, 0.015f);
+            properties.Clear();
             properties.SetColor("_BaseColor", color);
             properties.SetColor("_EmissionColor", color * 3);
             core.SetPropertyBlock(properties);
