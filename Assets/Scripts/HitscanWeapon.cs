@@ -31,6 +31,7 @@ namespace Hellgate
         bool lethalHit;
         int shotCount;
         FirstPersonPlayer player;
+        Arsenal arsenal;
         GUIStyle label;
 
         void Awake()
@@ -38,6 +39,7 @@ namespace Hellgate
             restPosition = model.localPosition;
             restRotation = model.localRotation;
             player = GetComponentInParent<FirstPersonPlayer>();
+            arsenal = GetComponentInParent<Arsenal>();
         }
 
         void OnEnable()
@@ -61,21 +63,33 @@ namespace Hellgate
         public bool TryFire(float now)
         {
             if (!isActiveAndEnabled || now < nextShot) return false;
-            nextShot = now + shotInterval;
+            if (CampaignFlow.Current != null && !CampaignFlow.Current.Playing) return false;
+            if (arsenal != null && !arsenal.Spend()) return false;
+            bool shotgun = arsenal != null && arsenal.ShotgunSelected;
+            nextShot = now + (shotgun ? 0.85f : shotInterval);
             var ray = new Ray(aimCamera.transform.position, aimCamera.transform.forward);
             Vector3 end = ray.GetPoint(range);
             bool damageableHit = false;
             LastImpact = ImpactKind.Miss;
-            if (Physics.Raycast(ray, out var hit, range, hitMask, QueryTriggerInteraction.Ignore))
+            lethalHit = false;
+            for (int pellet = 0; pellet < (shotgun ? 8 : 1); pellet++)
+            {
+            Vector3 direction = ray.direction;
+            if (shotgun && pellet > 0)
+            {
+                float angle = pellet * Mathf.PI * 2 / 7;
+                direction = (direction + (aimCamera.transform.right * Mathf.Cos(angle) + aimCamera.transform.up * Mathf.Sin(angle)) * 0.055f).normalized;
+            }
+            if (Physics.Raycast(ray.origin, direction, out var hit, shotgun ? 23 : range, hitMask, QueryTriggerInteraction.Ignore))
             {
                 end = hit.point;
-                LastImpact = ImpactKind.Surface;
+                if (!damageableHit) LastImpact = ImpactKind.Surface;
                 var receiver = hit.collider.GetComponentInParent<IDamageable>();
                 if (receiver != null)
                 {
-                    receiver.TakeDamage(damage);
+                    receiver.TakeDamage(shotgun ? 16 : damage);
                     damageableHit = true;
-                    lethalHit = receiver is Ashbound enemy && enemy.IsDead;
+                    lethalHit |= receiver is IEnemy enemy && enemy.IsDead;
                     LastImpact = lethalHit ? ImpactKind.Kill : ImpactKind.Target;
                     hitUntil = now + (lethalHit ? 0.3f : 0.14f);
                 }
@@ -90,6 +104,7 @@ namespace Hellgate
                     };
                     impact.Emit(particles, lethalHit && damageableHit ? 32 : damageableHit ? 16 : 6);
                 }
+            }
             }
             kick = Mathf.Min(1, kick + 0.9f);
             shotCount++;
@@ -107,7 +122,7 @@ namespace Hellgate
                 tracer.SetPosition(0, start);
                 tracer.SetPosition(1, end);
                 tracer.enabled = true;
-                audioSource.pitch = Random.Range(0.94f, 1.06f);
+                audioSource.pitch = shotgun ? 0.68f : Random.Range(0.94f, 1.06f);
                 audioSource.PlayOneShot(shotSound, 0.6f);
                 if (damageableHit) audioSource.PlayOneShot(lethalHit && killSound != null ? killSound : hitSound, lethalHit ? 0.55f : 0.45f);
                 else if (LastImpact == ImpactKind.Surface && surfaceSound != null) audioSource.PlayOneShot(surfaceSound, 0.2f);
@@ -119,6 +134,8 @@ namespace Hellgate
         {
             kick *= Mathf.Exp(-15 * Time.deltaTime);
             model.localPosition = restPosition + new Vector3(0, 0.012f, -0.085f) * kick;
+            if (arsenal != null && Time.time < arsenal.ReadyAt)
+                model.localPosition += Vector3.down * Mathf.Sin(Mathf.Clamp01((arsenal.ReadyAt - Time.time) / 0.22f) * Mathf.PI) * 0.16f;
             float roll = player != null && player.ReducedMotion ? 0 : (shotCount % 2 == 0 ? 1.5f : -1.5f);
             model.localRotation = restRotation * Quaternion.Euler(-8 * kick, 0, roll * kick);
             if (Time.time >= flashUntil)
@@ -132,6 +149,7 @@ namespace Hellgate
         void OnGUI()
         {
             if (aimCamera == null || !aimCamera.isActiveAndEnabled) return;
+            if (CampaignFlow.Current != null && !CampaignFlow.Current.Playing) return;
             float scale = Mathf.Clamp(Screen.height / 720f, 0.75f, 2);
             float x = Screen.width * 0.5f;
             float y = Screen.height * 0.5f;
@@ -159,7 +177,7 @@ namespace Hellgate
             label.fontSize = Mathf.RoundToInt(14 * scale);
             label.fontStyle = FontStyle.Bold;
             GUI.color = new Color(0.95f, 0.65f, 0.4f);
-            GUI.Label(new Rect(22 * scale, Screen.height - 42 * scale, 330 * scale, 30 * scale), "CINDER / MUNIZIONI INFINITE", label);
+            if (arsenal == null) GUI.Label(new Rect(22 * scale, Screen.height - 42 * scale, 330 * scale, 30 * scale), "CINDER / MUNIZIONI INFINITE", label);
             if (player != null)
             {
                 GUI.color = new Color(0.75f, 0.78f, 0.8f);

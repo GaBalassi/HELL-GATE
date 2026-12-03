@@ -111,7 +111,7 @@ namespace Hellgate
             {
                 SetReducedMotion(!reducedMotion);
             }
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (CampaignFlow.Current == null && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 attackArmed = false;
                 SetCursorCaptured(false);

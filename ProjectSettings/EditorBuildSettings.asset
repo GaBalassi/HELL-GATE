@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Campaign.unity
+    guid: 92eb7747094daac4bb6a6da4dc50b59f
+  - enabled: 1
     path: Assets/Scenes/Graybox.unity
     guid: 06885be81ab433045b8e88b8fb8ac5f8
   m_configObjects:

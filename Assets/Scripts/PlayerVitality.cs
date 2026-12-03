@@ -12,14 +12,22 @@ namespace Hellgate
         GUIStyle label;
         public float Health => health;
         public bool IsDead => health <= 0;
+        public float HurtFlash => Mathf.Clamp01((hurtUntil - Time.time) / 0.3f);
 
         void Awake() => Initialize();
 
         public void Initialize() { health = maxHealth; hurtUntil = 0; }
 
+        public bool Heal(float amount)
+        {
+            if (IsDead || amount <= 0 || health >= maxHealth) return false;
+            health = Mathf.Min(maxHealth, health + amount);
+            return true;
+        }
+
         public void TakeDamage(float amount)
         {
-            if (IsDead || amount <= 0) return;
+            if (IsDead || amount <= 0 || (CampaignFlow.Current != null && !CampaignFlow.Current.Playing)) return;
             health = Mathf.Max(0, health - amount);
             hurtUntil = Time.time + 0.3f;
             if (!IsDead) return;
@@ -27,16 +35,18 @@ namespace Hellgate
             GetComponent<PlayerMotor>().ResetMotion();
             var weapon = GetComponentInChildren<HitscanWeapon>();
             if (weapon != null) weapon.enabled = false;
+            CampaignFlow.Current?.Defeat();
         }
 
         void Update()
         {
-            if (IsDead && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+            if (CampaignFlow.Current == null && IsDead && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         void OnGUI()
         {
+            if (CampaignFlow.Current != null) return;
             Color previous = GUI.color;
             float scale = Mathf.Clamp(Screen.height / 720f, 0.75f, 2);
             if (label == null) label = new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold };

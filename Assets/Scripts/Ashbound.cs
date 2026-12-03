@@ -4,7 +4,7 @@ using UnityEngine.AI;
 namespace Hellgate
 {
     [RequireComponent(typeof(NavMeshAgent), typeof(CapsuleCollider), typeof(AudioSource))]
-    public sealed class Ashbound : MonoBehaviour, IDamageable
+    public sealed class Ashbound : MonoBehaviour, IEnemy
     {
         public enum Behaviour { Idle, Chasing, Windup, Recovery, Dead }
         [SerializeField, Min(1)] float maxHealth = 100;
