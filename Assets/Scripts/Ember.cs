@@ -34,9 +34,9 @@ namespace Hellgate
                 if (Time.time >= fireAt)
                 {
                     var origin = transform.position + Vector3.up * 1.6f;
-                    Instantiate(projectile, origin, Quaternion.identity).Launch(aim - origin, 9, 15);
+                    Instantiate(projectile, origin, Quaternion.identity).Launch(aim - origin, 12, 15);
                     winding = false;
-                    recoverAt = Time.time + 1.6f;
+                    recoverAt = Time.time + 1.1f;
                     if (agent.isOnNavMesh) agent.isStopped = false;
                 }
             }

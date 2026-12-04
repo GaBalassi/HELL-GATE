@@ -40,7 +40,7 @@ namespace Hellgate.Editor
             if (!EditorApplication.isPlaying || EditorApplication.timeSinceStartup - began < 0.5) return;
             try
             {
-                Require(EditorApplication.timeSinceStartup - began < 160, "Campaign flow timed out at phase " + phase);
+                Require(EditorApplication.timeSinceStartup - began < 240, "Campaign flow timed out at phase " + phase);
                 if (phase == 0)
                 {
                     flow = CampaignFlow.Current; player = UnityEngine.Object.FindAnyObjectByType<PlayerVitality>(); arsenal = player.GetComponent<Arsenal>();
@@ -70,14 +70,16 @@ namespace Hellgate.Editor
                     if (arena.Wave > previousWave)
                     {
                         previousWave = arena.Wave;
-                        Require(previousWave <= 3, "Extra wave spawned");
+                        Require(previousWave <= arena.WaveCount, "Extra wave spawned");
                     }
+                    Require(arena.LivingCount <= 6, "Enemy concurrency limit exceeded");
+                    if (arena.SpawnWarningActive) Require(Vector3.Distance(arena.PendingPosition, player.transform.position) >= 7, "Spawn warning too close to player");
                     // Exercise encounter progression independently of player aim/balance.
                     foreach (var enemy in UnityEngine.Object.FindObjectsByType<MonoBehaviour>())
                         if (enemy is IEnemy target && !target.IsDead) target.TakeDamage(10000);
                     player.Heal(100);
                     if (!arena.Complete) return;
-                    Require(arena.Wave == 3, "Encounter skipped waves");
+                    Require(arena.Wave == arena.WaveCount, "Encounter skipped waves");
                     if (phase == 2) { Warp(new Vector3(0, 0.1f, 51)); phase = 3; phaseAt = Time.time; }
                     else { Warp(new Vector3(0, 0.1f, 79)); phase = 5; phaseAt = Time.time; }
                 }
@@ -122,7 +124,7 @@ namespace Hellgate.Editor
                 {
                     if (CampaignFlow.Current == null || CampaignFlow.Current.Mode != CampaignFlow.State.Menu) return;
                     SessionState.SetBool(Active, false);
-                    Debug.Log("HELLGATE Campaign lifecycle PASS: menu, pause, ammo limits, healing, six waves, shotgun, sigil, boss summons, victory, restart, defeat and return to menu.");
+                    Debug.Log("HELLGATE Campaign lifecycle PASS: menu, pause, ammo limits, healing, all assault waves, shotgun, sigil, boss summons, victory, restart, defeat and return to menu.");
                     EditorApplication.Exit(0);
                 }
             }

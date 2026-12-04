@@ -26,7 +26,7 @@ namespace Hellgate
             player = FindAnyObjectByType<PlayerVitality>();
             agent = GetComponent<NavMeshAgent>();
             properties = new MaterialPropertyBlock();
-            nextAttack = Time.time + 2;
+            nextAttack = Time.time + 1.2f;
         }
         void Update()
         {
@@ -38,9 +38,15 @@ namespace Hellgate
                 foreach (float x in new[] { -7f, 7f }) Instantiate(ashbound, new Vector3(x, 0, 115), Quaternion.identity);
                 CampaignFlow.Current?.Announce("IL CUSTODE EVOCA RINFORZI", 3);
             }
+            if (action == 0 && Time.time < nextAttack && agent.isOnNavMesh)
+            {
+                agent.speed = 3.5f; agent.stoppingDistance = 6;
+                agent.SetDestination(player.transform.position);
+            }
             if (action == 0 && Time.time >= nextAttack)
             {
-                action = health <= 600 && attacks % 2 == 1 ? 2 : 1;
+                action = attacks % 2 == 1 ? 2 : 1;
+                if (agent.isOnNavMesh) agent.ResetPath();
                 target = player.transform.position;
                 actionAt = Time.time + (action == 2 ? 1.15f : 0.9f);
                 attacks++;
@@ -55,13 +61,13 @@ namespace Hellgate
                 {
                     Vector3 direction = (target + Vector3.up - origin).normalized;
                     for (int i = -2; i <= 2; i++) Instantiate(projectile, origin, Quaternion.identity)
-                        .Launch(Quaternion.AngleAxis(i * 12, Vector3.up) * direction, 8, 20);
-                    action = 0; nextAttack = Time.time + 1.5f;
+                        .Launch(Quaternion.AngleAxis(i * 12, Vector3.up) * direction, 11, 20);
+                    action = 0; nextAttack = Time.time + 0.9f;
                 }
                 else
                 {
                     chargeHit = false;
-                    agent.speed = 16;
+                    agent.speed = 16; agent.stoppingDistance = 0;
                     if (agent.isOnNavMesh) agent.SetDestination(target);
                     action = 3; actionAt = Time.time + 1.2f;
                 }
@@ -71,7 +77,7 @@ namespace Hellgate
                 if (!chargeHit && Vector3.Distance(transform.position, player.transform.position) < 2.2f)
                 { player.TakeDamage(30); chargeHit = true; }
                 if (Time.time >= actionAt || (!agent.pathPending && agent.remainingDistance < 0.6f))
-                { if (agent.isOnNavMesh) agent.ResetPath(); action = 0; nextAttack = Time.time + 2; }
+                { if (agent.isOnNavMesh) agent.ResetPath(); action = 0; nextAttack = Time.time + 1.2f; }
             }
             var directionToPlayer = player.transform.position - transform.position;
             directionToPlayer.y = 0;

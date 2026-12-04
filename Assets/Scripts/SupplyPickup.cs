@@ -7,6 +7,8 @@ namespace Hellgate
         public enum Kind { Health, Bullets, Shells, Shotgun, Sigil }
         [SerializeField] Kind kind;
         [SerializeField] Transform visual;
+        [SerializeField, Min(1)] int amount = 35;
+        [SerializeField, Min(0)] float respawnDelay = 25;
         [SerializeField] ArenaEncounter requiredArena;
         float respawnAt;
         Vector3 rest;
@@ -34,17 +36,17 @@ namespace Hellgate
             bool accepted;
             switch (kind)
             {
-                case Kind.Health: accepted = player.Heal(35); break;
-                case Kind.Bullets: accepted = arsenal.AddAmmo(false, 50); break;
-                case Kind.Shells: accepted = arsenal.AddAmmo(true, 6); break;
+                case Kind.Health: accepted = player.Heal(amount); break;
+                case Kind.Bullets: accepted = arsenal.AddAmmo(false, amount); break;
+                case Kind.Shells: accepted = arsenal.AddAmmo(true, amount); break;
                 case Kind.Shotgun: arsenal.UnlockShotgun(); accepted = true; break;
                 default: arsenal.GiveSigil(); accepted = true; break;
             }
             if (!accepted) return false;
             CampaignFlow.Current?.Announce(kind == Kind.Shotgun ? "BRIMSTONE ACQUISITA / 1-2 O ROTELLA"
-                : kind == Kind.Sigil ? "SIGILLO ACQUISITO / RAGGIUNGI IL CANCELLO" : kind == Kind.Health ? "INTEGRITA +35" : "MUNIZIONI RACCOLTE", 2);
+                : kind == Kind.Sigil ? "SIGILLO ACQUISITO / RAGGIUNGI IL CANCELLO" : kind == Kind.Health ? "INTEGRITA +" + amount : "MUNIZIONI RACCOLTE", 2);
             CampaignFlow.Current?.PlayPickupSound();
-            respawnAt = kind == Kind.Shotgun || kind == Kind.Sigil ? float.PositiveInfinity : Time.time + 25;
+            respawnAt = kind == Kind.Shotgun || kind == Kind.Sigil || respawnDelay == 0 ? float.PositiveInfinity : Time.time + respawnDelay;
             visual.gameObject.SetActive(false);
             return true;
         }

@@ -902,7 +902,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.InfernalWarden
   projectile: {fileID: 4177081764133096644, guid: 8d705aab3c8f087478fdca3b543fa26a, type: 3}
-  ashbound: {fileID: 3448795414696835674, guid: a4ed5433fad9cc14c9dcfa3aaf979e87, type: 3}
+  ashbound: {fileID: 6680567905512819114, guid: 52c14dd38743b7d47af5d95c025129b7, type: 3}
   core: {fileID: 768457543528615294}
   warning: {fileID: 1912976220132465129}
   model: {fileID: 386936239205703219}
