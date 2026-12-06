@@ -3304,7 +3304,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 0
   visual: {fileID: 1592421264}
@@ -7391,7 +7391,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 4
   visual: {fileID: 1557311099}
@@ -8745,7 +8745,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 0
   visual: {fileID: 1763770790}
@@ -9065,7 +9065,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 2
   visual: {fileID: 613631571}
@@ -9835,7 +9835,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a361c4e07bdc2a14bbaba6d2c0dbe995, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.ArenaEncounter
   arenaName: REATTORE
   entryZ: 67
@@ -10267,7 +10267,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.23, b: 0.05, a: 1}
-  m_Intensity: 3
+  m_Intensity: 6
   m_Range: 18
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -10453,7 +10453,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 1
   visual: {fileID: 294209220}
@@ -11649,7 +11649,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 0
   visual: {fileID: 946332728}
@@ -12891,7 +12891,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 1
   visual: {fileID: 816496274}
@@ -13225,7 +13225,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 0
   visual: {fileID: 1217238624}
@@ -14010,7 +14010,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.23, b: 0.05, a: 1}
-  m_Intensity: 3
+  m_Intensity: 6
   m_Range: 18
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -14960,7 +14960,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f87a7d363d84a174b813049ee4847e91, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.CampaignFlow
   player: {fileID: 960295749}
   firstArena: {fileID: 653704262}
@@ -19565,7 +19565,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 2
   visual: {fileID: 103829360}
@@ -19997,7 +19997,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a361c4e07bdc2a14bbaba6d2c0dbe995, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.ArenaEncounter
   arenaName: FONDERIA
   entryZ: 23
@@ -21876,7 +21876,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.23, b: 0.05, a: 1}
-  m_Intensity: 3
+  m_Intensity: 6
   m_Range: 18
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -22062,7 +22062,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 0
   visual: {fileID: 764894383}
@@ -28438,7 +28438,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 1
   visual: {fileID: 891765509}
@@ -28983,6 +28983,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9041370268330988351, guid: 20c9e5cd29c5ade4f907f3704b3e91e1, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -29009,7 +29013,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7819aca476fd2f54e98e3979cf39927d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.PlayerVitality
 --- !u!23 &960295750 stripped
 MeshRenderer:
@@ -29111,7 +29115,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 49ad34b39d80a784e9d33a071187fc9a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.PlayerFootsteps
   stepSound: {fileID: 8300000, guid: 7de222f01427c724f98c8e231ccdf449, type: 3}
 --- !u!82 &960295769
@@ -29221,7 +29225,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e266acf62806ebf4c9941fbc4589baba, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.Arsenal
   cinderParts:
   - {fileID: 960295766}
@@ -31363,7 +31367,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 2
   visual: {fileID: 1590724387}
@@ -31863,7 +31867,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 1
   visual: {fileID: 5612136}
@@ -32867,7 +32871,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.23, b: 0.05, a: 1}
-  m_Intensity: 3
+  m_Intensity: 6
   m_Range: 18
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -34996,7 +35000,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 1
   visual: {fileID: 1245317746}
@@ -35780,7 +35784,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 0
   visual: {fileID: 839312731}
@@ -36933,7 +36937,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.23, b: 0.05, a: 1}
-  m_Intensity: 3
+  m_Intensity: 6
   m_Range: 18
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -40262,7 +40266,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 1
   visual: {fileID: 1283691562}
@@ -44763,7 +44767,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 2
   visual: {fileID: 1700133374}
@@ -47310,7 +47314,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.23, b: 0.05, a: 1}
-  m_Intensity: 3
+  m_Intensity: 6
   m_Range: 18
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -48126,7 +48130,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 3
   visual: {fileID: 1489398210}
@@ -53692,7 +53696,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 2
   visual: {fileID: 1089993869}
@@ -54588,7 +54592,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 1
   visual: {fileID: 947867425}
@@ -54638,7 +54642,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
   m_SerializedVersion: 0
   m_AgentTypeID: 0
@@ -60616,7 +60620,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 2
   visual: {fileID: 1069653665}
@@ -63327,6 +63331,55 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 203377026}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2009603132
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2009603134}
+  - component: {fileID: 2009603133}
+  m_Layer: 0
+  m_Name: Campaign atmosphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2009603133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2009603132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: ddfcf5bd930082a4abdb85caca8c7f12, type: 2}
+--- !u!4 &2009603134
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2009603132}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2011333209
 GameObject:
@@ -66758,7 +66811,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de86268d5930df742839eade24a03e45, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hellgate.SupplyPickup
   kind: 0
   visual: {fileID: 1734504290}
@@ -68359,3 +68412,4 @@ SceneRoots:
   - {fileID: 1524432690}
   - {fileID: 1747607159}
   - {fileID: 137252311}
+  - {fileID: 2009603134}
