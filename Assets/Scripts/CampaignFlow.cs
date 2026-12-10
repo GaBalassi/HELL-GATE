@@ -25,6 +25,7 @@ namespace Hellgate
         string announcement;
         float messageUntil, elapsed;
         bool bossStarted;
+        CombatLab lab;
         public State Mode { get; private set; }
         public bool Playing => Mode == State.Playing;
         public ArenaEncounter FirstArena => firstArena;
@@ -33,6 +34,7 @@ namespace Hellgate
         void Awake() { Current = this; Time.timeScale = 1; }
         void Start()
         {
+            lab = GetComponent<CombatLab>();
             controls = player.GetComponent<FirstPersonPlayer>();
             weapon = player.GetComponentInChildren<HitscanWeapon>();
             arsenal = player.GetComponent<Arsenal>();
@@ -61,6 +63,7 @@ namespace Hellgate
             bool danger = (firstArena.Started && !firstArena.Complete) || (secondArena.Started && !secondArena.Complete) || bossStarted;
             combat.volume = Mathf.MoveTowards(combat.volume, danger ? 0.22f : 0, Time.deltaTime * 0.2f);
             ambience.volume = Mathf.MoveTowards(ambience.volume, danger ? 0.08f : 0.2f, Time.deltaTime * 0.2f);
+            if (lab != null) { lab.Tick(); return; }
             if (arsenal.HasSigil && sigilGate.activeSelf) { sigilGate.SetActive(false); PlayGateSound(); }
             if (!bossStarted && arsenal.HasSigil && player.transform.position.z > 107)
             {
@@ -74,7 +77,7 @@ namespace Hellgate
         {
             if (!focus && Playing && !Application.isBatchMode) SetState(State.Paused);
         }
-        public void Begin() { SetState(State.Playing); Announce("RAGGIUNGI LA FONDERIA", 3); }
+        public void Begin() { SetState(State.Playing); lab?.Begin(); Announce(lab != null ? (CombatLab.CoreRecoveryEnabled ? "NUCLEO GIALLO: INTERROMPI / AZZURRO: FINISCI / RECUPERA" : "CONFRONTO / RECUPERO DISATTIVATO") : "RAGGIUNGI LA FONDERIA", lab != null ? 5 : 3); }
         public void SetState(State value)
         {
             Mode = value;
@@ -84,7 +87,7 @@ namespace Hellgate
             weapon.enabled = Playing;
             if (!Playing) { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
         }
-        public void Defeat() { SetState(State.Defeat); }
+        public void Defeat() { lab?.Finish(); SetState(State.Defeat); }
         public void Win()
         {
             foreach (var projectile in FindObjectsByType<HellProjectile>()) Destroy(projectile.gameObject);
@@ -130,6 +133,7 @@ namespace Hellgate
                 string objective = !firstArena.Complete ? (firstArena.Started ? firstArena.Status : "RAGGIUNGI LA FONDERIA")
                     : !secondArena.Complete ? (secondArena.Started ? secondArena.Status : "RECUPERA BRIMSTONE / RAGGIUNGI IL REATTORE")
                     : !arsenal.HasSigil ? "RECUPERA IL SIGILLO AL CENTRO DEL REATTORE" : !bossStarted ? "APRI IL VARCO CON IL SIGILLO" : "ABBATTI IL CUSTODE";
+                if (lab != null) objective = firstArena.Status;
                 GUI.Label(new Rect(270, 24, 740, 35), objective, small);
                 if (Time.time < messageUntil) GUI.Label(new Rect(150, 92, 980, 55), announcement, text);
                 if (boss != null && !boss.IsDead)
@@ -145,17 +149,21 @@ namespace Hellgate
                 GUI.color = new Color(0.015f, 0.02f, 0.03f, 0.94f);
                 GUI.DrawTexture(new Rect(0, 0, 1280, 720), Texture2D.whiteTexture);
                 GUI.color = new Color(1, 0.22f, 0.045f);
-                GUI.Label(new Rect(100, 80, 1080, 100), "HELLGATE", title);
+                GUI.Label(new Rect(100, 80, 1080, 100), lab != null ? "FONDERIA" : "HELLGATE", title);
                 GUI.color = Color.white;
-                string heading = Mode == State.Menu ? "SPEZZA I SIGILLI. CHIUDI IL VARCO." : Mode == State.Paused ? "PAUSA"
-                    : Mode == State.Defeat ? "SEI CADUTO" : "VARCO SIGILLATO / VITTORIA";
+                string heading = Mode == State.Menu ? (lab != null ? "PROVA DI COMBATTIMENTO / CINDER" : "SPEZZA I SIGILLI. CHIUDI IL VARCO.") : Mode == State.Paused ? "PAUSA"
+                    : Mode == State.Defeat ? "SEI CADUTO" : (lab != null ? "PROVA COMPLETATA" : "VARCO SIGILLATO / VITTORIA");
                 GUI.Label(new Rect(100, 190, 1080, 45), heading, text);
                 if (GUI.Button(new Rect(455, 290, 370, 55), Mode == State.Menu ? "ENTRA NELLA FONDERIA" : Mode == State.Paused ? "RIPRENDI" : "RIPROVA [R]", button))
                 { if (Mode == State.Menu) Begin(); else if (Mode == State.Paused) SetState(State.Playing); else Restart(); }
                 if (GUI.Button(new Rect(455, 360, 370, 46), controls.ReducedMotion ? "CAMERA RIDOTTA: SI" : "CAMERA RIDOTTA: NO", button)) controls.SetReducedMotion(!controls.ReducedMotion);
                 if (Mode != State.Menu && GUI.Button(new Rect(455, 420, 370, 45), "MENU PRINCIPALE", button)) ReturnToMenu();
-                if (GUI.Button(new Rect(455, 480, 370, 40), "ESCI", button)) Application.Quit();
+                if (Mode == State.Menu && GUI.Button(new Rect(455, 420, 370, 45), lab != null ? (CombatLab.CoreRecoveryEnabled ? "RECUPERO: ATTIVO" : "RECUPERO: DISATTIVO") : "PROVA FONDERIA", button))
+                { if (lab != null) CombatLab.CoreRecoveryEnabled = !CombatLab.CoreRecoveryEnabled; else SceneManager.LoadScene("CombatLab"); }
+                if (GUI.Button(new Rect(455, 480, 370, 40), lab != null ? "TORNA ALLA CAMPAGNA" : "ESCI", button))
+                { if (lab != null) SceneManager.LoadScene("Campaign"); else Application.Quit(); }
                 GUI.Label(new Rect(200, 558, 880, 80), "WASD / MUOVITI     MOUSE / MIRA     CLIC SINISTRO / SPARA\nSHIFT / CORRI     SPAZIO / SALTA     1-2 O ROTELLA / ARMI\nESC / PAUSA     F6 / CAMERA RIDOTTA", small);
+                if (lab != null && (Mode == State.Victory || Mode == State.Defeat)) GUI.Label(new Rect(80, 238, 1120, 40), lab.Summary, small);
                 GUI.color = new Color(0.6f, 0.65f, 0.7f);
                 GUI.Label(new Rect(200, 660, 880, 25), Mode == State.Victory ? "Tempo: " + Mathf.FloorToInt(elapsed / 60) + "m " + Mathf.FloorToInt(elapsed % 60) + "s" : "FONDERIA / REATTORE / CUSTODE DEL VARCO", small);
             }

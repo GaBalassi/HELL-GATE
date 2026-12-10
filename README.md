@@ -29,10 +29,20 @@ L'illuminazione della campagna include materiali emissivi, bloom e correzione di
 
 La scena `Assets/Scenes/Graybox.unity` rimane disponibile per provare movimento, Cinder con munizioni infinite, cinque bersagli e due Ashbound.
 
+## Prova Fonderia
+
+Dal menu principale scegliere **PROVA FONDERIA**, oppure aprire `Assets/Scenes/CombatLab.unity`. La prova usa Cinder, quattro ondate e sedici nemici, con un massimo di tre nemici attivi. Nel menu della prova è possibile attivare o disattivare il recupero salute per confrontare le due modalità.
+
+Con recupero attivo, colpire il nucleo esposto di un Ember durante la preparazione del tiro interrompe l'attacco e lo marca per tre secondi. Eliminarlo mentre è marcato rilascia una cella che recupera 15 punti salute. La cella richiede vicinanza e percorso libero, non viene consumata a salute piena e scade dopo cinque secondi di gioco; la pausa ne sospende la durata.
+
+A fine prova compaiono durata, colpi, colpi a segno, interruzioni, celle raccolte e danni subiti. Sono disponibili riavvio e ritorno alla campagna.
+
 ## Verifiche
 
 Controlli batch tramite Unity:
 
+- `Hellgate.Editor.CoreRecoveryValidation.Run`: nucleo, interruzione, ricompensa, raccolta, coperture, pausa, scadenza e confronto con recupero disattivo.
+- `Hellgate.Editor.CombatLabValidation.Run`: sedici nemici, limite tre, vittoria, riavvio, sconfitta e ritorno alla campagna.
 - `Hellgate.Editor.LightingValidation.RunBatch`: emissioni, volume globale, bloom, camera HDR, immagini di anteprima e regressioni della campagna.
 - `Hellgate.Editor.EncounterPressureValidation.Run`: segnalazione dei rinforzi, pausa, annullamento per prossimità, limite ai nemici attivi e rimpiazzi durante l'ondata.
 - `Hellgate.Editor.CampaignValidation.RunBatch`: scena iniziale, riferimenti, incontri, rifornimenti e percorsi NavMesh; include regressioni su movimento, feedback, arma e nemici nella graybox.

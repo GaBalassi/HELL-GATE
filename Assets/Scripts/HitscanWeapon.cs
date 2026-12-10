@@ -90,6 +90,7 @@ namespace Hellgate
                     receiver.TakeDamage(shotgun ? 16 : damage);
                     damageableHit = true;
                     lethalHit |= receiver is IEnemy enemy && enemy.IsDead;
+                    lethalHit |= receiver is ExposedCore weakPoint && weakPoint.Owner.IsDead;
                     LastImpact = lethalHit ? ImpactKind.Kill : ImpactKind.Target;
                     hitUntil = now + (lethalHit ? 0.3f : 0.14f);
                 }
@@ -106,6 +107,7 @@ namespace Hellgate
                 }
             }
             }
+            CombatLab.Current?.RecordShot(damageableHit, lethalHit);
             kick = Mathf.Min(1, kick + 0.9f);
             shotCount++;
             flashUntil = now + 0.045f;

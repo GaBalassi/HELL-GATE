@@ -28,6 +28,7 @@ namespace Hellgate
         public void TakeDamage(float amount)
         {
             if (IsDead || amount <= 0 || (CampaignFlow.Current != null && !CampaignFlow.Current.Playing)) return;
+            CombatLab.Current?.RecordDamage(Mathf.Min(health, amount));
             health = Mathf.Max(0, health - amount);
             hurtUntil = Time.time + 0.3f;
             if (!IsDead) return;
