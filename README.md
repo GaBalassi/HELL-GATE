@@ -17,6 +17,8 @@ Gli incontri alternano gruppi misti di nemici da mischia e a distanza. I rinforz
 
 L'illuminazione della campagna include materiali emissivi, bloom e correzione di contrasto e saturazione tramite un volume globale. Le luci calde della fonderia sono state intensificate.
 
+Le superfici metalliche di armi e nemici usano materiali industriali aggiornati. I modelli di Cinder, Ashbound, Ember e Custode hanno bordi smussati. Sono inclusi materiali per cemento e acciaio rivestito, con texture di colore e normali.
+
 ## Comandi
 
 - WASD: movimento; mouse: visuale.
